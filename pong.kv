@@ -1,0 +1,74 @@
+# pong.kv
+
+#:kivy 2.3.0
+
+# --------------------
+# Topun Görünümü
+# --------------------
+<PongBall>:
+    size: 50, 50
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 1 # Beyaz renk
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+# --------------------
+# Raketlerin Görünümü
+# --------------------
+<PongPaddle>:
+    size: 25, 200
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 1 # Beyaz renk
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+# --------------------
+# Oyun Alanı (PongGame) Düzeni ve Bağlantıları
+# --------------------
+<PongGame>:
+    # Python kodundaki ObjectProperty'ler ile KV dosyasındaki ID'leri eşleştirir
+    ball: pong_ball
+    player1: player_left
+    player2: player_right
+
+    canvas:
+        Color:
+            rgba: 0.1, 0.1, 0.1, 1 # Koyu gri arka plan
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    # Oyuncu 1 Skoru
+    Label:
+        font_size: 70
+        center_x: root.width / 4 # Ekranın çeyreği
+        top: root.top - 50
+        text: str(root.player1.score)
+
+    # Oyuncu 2 Skoru
+    Label:
+        font_size: 70
+        center_x: root.width * 3 / 4 # Ekranın 3 çeyreği
+        top: root.top - 50
+        text: str(root.player2.score)
+
+    # Top nesnesinin yerleşimi
+    PongBall:
+        id: pong_ball
+        center: root.center # Başlangıçta ekranın tam ortası
+
+    # Sol Raket (Oyuncu 1) yerleşimi
+    PongPaddle:
+        id: player_left
+        x: root.x # Ekranın en solu
+        center_y: root.center_y
+
+    # Sağ Raket (Oyuncu 2) yerleşimi
+    PongPaddle:
+        id: player_right
+        x: root.width - self.width # Ekranın en sağı
+        center_y: root.center_y
